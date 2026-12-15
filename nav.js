@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="dropdown-content">
             <a href="AKTumble.html">Tumbling</a>
             <a href="AKPL.html">Private Lessons</a>
-            <a href="shop.html">Team Shop</a>
+            <a href="shop.html">Fundraiser</a>
             <a href="schedule.html">Schedule & Tuition</a>
           </div>
         </li>
