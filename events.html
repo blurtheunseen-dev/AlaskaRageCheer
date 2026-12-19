@@ -17,7 +17,7 @@
   </div>
 
   <main id="main" tabindex="-1" class="container">
-    <div class="card" style="min-width:0;overflow-wrap:anywhere">
+    <div class="card" data-end-date="2026-12-31" style="min-width:0;overflow-wrap:anywhere">
       <div>
         <span class="date-badge" id="date-winter-break-2026">December 28-31, 2026</span>
         <h2 id="event-winter-break-2026">Closed for winter break</h2>
@@ -27,7 +27,7 @@
       <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Closed+for+winter+break&amp;dates=20261228%2F20270101&amp;details=CLOSED%0AHappy+Holidays%21+See+you+next+year%21" target="_blank" rel="noopener noreferrer" class="btn" id="calendar-winter-break-2026" aria-labelledby="calendar-winter-break-2026 event-winter-break-2026 date-winter-break-2026">Add to Calendar</a>
     </div>
 
-    <div class="card" style="min-width:0;overflow-wrap:anywhere">
+    <div class="card" data-end-date="2027-01-17" style="min-width:0;overflow-wrap:anywhere">
       <div>
         <span class="date-badge" id="date-competition-2027-01-17">January 17, 2027</span>
         <h2 id="event-competition-2027-01-17">Competition</h2>
@@ -37,7 +37,7 @@
       <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Competition&amp;dates=20270117%2F20270118&amp;details=Time+TBD.+All-day+reminder.%0ACompetition+Day" target="_blank" rel="noopener noreferrer" class="btn" id="calendar-competition-2027-01-17" aria-labelledby="calendar-competition-2027-01-17 event-competition-2027-01-17 date-competition-2027-01-17">Add to Calendar</a>
     </div>
 
-    <div class="card" style="min-width:0;overflow-wrap:anywhere">
+    <div class="card" data-end-date="2027-02-05" style="min-width:0;overflow-wrap:anywhere">
       <div>
         <span class="date-badge" id="date-prep-2027-02-05">February 5, 2027</span>
         <h2 id="event-prep-2027-02-05">Competition Prep/Hair Day</h2>
@@ -47,7 +47,7 @@
       <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Competition+Prep%2FHair+Day&amp;dates=20270205%2F20270206&amp;details=Time+TBD.+All-day+reminder.%0ACompetition+Prep%2FHair+Day" target="_blank" rel="noopener noreferrer" class="btn" id="calendar-prep-2027-02-05" aria-labelledby="calendar-prep-2027-02-05 event-prep-2027-02-05 date-prep-2027-02-05">Add to Calendar</a>
     </div>
 
-    <div class="card" style="min-width:0;overflow-wrap:anywhere">
+    <div class="card" data-end-date="2027-02-07" style="min-width:0;overflow-wrap:anywhere">
       <div>
         <span class="date-badge" id="date-competition-2027-02-06">February 6-7, 2027</span>
         <h2 id="event-competition-2027-02-06">Competition</h2>
@@ -58,6 +58,10 @@
     </div>
   </main>
 
+  <template id="empty-events">
+    <div class="card centered"><h2>No upcoming events at this time.</h2><p>Check back soon for updates!</p></div>
+  </template>
+  <script src="events.js"></script>
   <footer></footer>
   <script src="nav.js"></script>
 </body>
