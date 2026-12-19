@@ -5,63 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alaska Rage Cheer | Home</title>
   <link rel="stylesheet" href="style.css">
-  <script>
-    if (sessionStorage.getItem("splashSeen") === "true") {
-      document.documentElement.classList.add("pre-visited");
-    }
-  </script>
 </head>
 <body>
 
-  <div id="splash">
-    <h1>WILL YOU JOIN US FOR THE 2026/2027 SEASON?</h1>
+  <dialog id="splash" aria-labelledby="welcome">
+    <h1 id="welcome">WILL YOU JOIN US FOR THE 2026/2027 SEASON?</h1>
     <h2>LET'S RAGE!</h2>
-    <button onclick="enterSite()">Explore Alaska Rage Cheer</button>
-  </div>
+    <button autofocus>Explore Alaska Rage Cheer</button>
+  </dialog>
+  <script>
+    const splash = document.getElementById("splash");
+    let seen = false;
+    try { seen = sessionStorage.getItem("splashSeen") === "true"; } catch {}
+    if (!seen && splash.showModal) {
+      splash.showModal();
+      function rememberEntry() {
+        try { sessionStorage.setItem("splashSeen", "true"); } catch {}
+      }
+      splash.addEventListener("cancel", rememberEntry);
+      splash.querySelector("button").addEventListener("click", () => {
+        rememberEntry();
+        splash.classList.add("leaving");
+        const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
+        setTimeout(() => splash.close(), delay);
+      });
+      splash.addEventListener("close", () => {
+        document.querySelector("header")?.focus({ preventScroll: true });
+      });
+    }
+  </script>
 
-  <header></header>
+  <header tabindex="-1"></header>
 
   <section class="hero hero-home">
     <h1>LET'S RAGE!</h1>
     <div class="mission-box">
-      <h3>"Our Mission is to empower athletes of all ages in Alaska through elite cheerleading instruction and tumbling fundamentals, fostering resilience, teamwork, and personal excellence both on and off the mat."</h3>
+      <p>"Our Mission is to empower athletes of all ages in Alaska through elite cheerleading instruction and tumbling fundamentals, fostering resilience, teamwork, and personal excellence both on and off the mat."</p>
     </div>
   </section>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
     <div class="card">
       <div>
-        <h3>Tiny Team<br>LVL 1-Fireflies</h3>
+        <h2>Tiny Team<br>LVL 1-Fireflies</h2>
         <p>Ages 4-6 | Practice: Wednesdays 5:15PM - 6:15PM</p>
       </div>
-      <a href="AKTiny.html" class="btn">View Team Details</a>
+      <a href="AKTiny.html" class="btn" aria-label="View Team Details for Tiny">View Team Details</a>
     </div>
     <div class="card">
       <div>
-        <h3>Mini Team<br>LVL 1-Blaze</h3>
+        <h2>Mini Team<br>LVL 1-Blaze</h2>
         <p>Ages 7-8 | Practice: Tue & Thu 5:15PM - 6:15PM</p>
       </div>
-      <a href="AKMini.html" class="btn">View Team Details</a>
+      <a href="AKMini.html" class="btn" aria-label="View Team Details for Mini">View Team Details</a>
     </div>
     <div class="card">
       <div>
-        <h3>Junior Team<br>LVL 1-Wildfire</h3>
+        <h2>Junior Team<br>LVL 1-Wildfire</h2>
         <p>Ages 9-16 | Practice: Tue & Thu 6:15PM - 8:00PM</p>
       </div>
-      <a href="AKYouth.html" class="btn">View Team Details</a>
+      <a href="AKYouth.html" class="btn" aria-label="View Team Details for Junior">View Team Details</a>
     </div>
   </main>
 
   <footer></footer>
 <!-- Script that injects header & footer -->
   <script src="nav.js"></script>
-  <script>
-    function enterSite() {
-      var splash = document.getElementById("splash");
-      splash.style.opacity = "0";
-      setTimeout(function() { splash.style.display = "none"; }, 500);
-      try { sessionStorage.setItem("splashSeen", "true"); } catch (e) {}
-    }
-  </script>
 </body>
 </html>

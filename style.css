@@ -64,7 +64,7 @@ header {
 }
 
 .logo {
-  color: var(--bright-gold) !important;
+  color: var(--bright-gold);
   font-size: 1.4rem;
   text-decoration: none;
 }
@@ -89,16 +89,49 @@ header {
   align-items: center;
 }
 
-.nav-menu a {
-  color: var(--white) !important;
+.nav-menu a, .dropdown-toggle {
+  color: var(--white);
   text-decoration: none;
   font-size: 0.95rem;
   text-transform: uppercase;
 }
 
-.nav-menu a:hover {
-  color: var(--bright-gold) !important;
+.dropdown-toggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
+
+.nav-menu :is(a, button):is(:hover, :focus-visible, [aria-expanded="true"]),
+.nav-menu a[aria-current], .current-group > button {
+  color: var(--bright-gold);
+}
+
+.nav-menu a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bright-gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--black);
+}
+
+:where(a, button, [tabindex]) { scroll-margin-top: 7rem; }
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 1;
+  background: var(--deep-purple);
+  padding: 0.75rem;
+  transform: translateY(-160%);
+  color: var(--bright-gold);
+}
+
+.skip-link:focus { transform: none; }
 
 .dropdown {
   position: relative;
@@ -121,11 +154,11 @@ header {
   border-bottom: 1px solid var(--border-purple);
 }
 
-.dropdown-content a:hover {
+.dropdown-content a:is(:hover, :focus-visible) {
   background-color: var(--accent-purple);
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown-toggle[aria-expanded="true"] + .dropdown-content {
   display: block;
 }
 
@@ -189,7 +222,7 @@ header {
   justify-content: space-between;
 }
 
-.card h3 {
+.card h2 {
   color: var(--bright-gold);
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
@@ -269,14 +302,21 @@ footer {
 .single-content ul { font-family: sans-serif; list-style-position: inside; line-height: 1.8; }
 
 /* Home */
-.pre-visited #splash { display: none; }
+#splash:not([open]) { display: none; }
+#splash.leaving { opacity: 0; }
+body:has(#splash[open]) { overflow: hidden; }
 
 #splash {
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: auto;
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: radial-gradient(circle, var(--border-purple) 0%, var(--deep-purple) 100%);
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  display: flex; flex-direction: column; justify-content: safe center; align-items: center;
   z-index: 1000; text-align: center; padding: 1rem; transition: opacity 0.5s ease;
 }
+#splash > * { flex-shrink: 0; }
 #splash h1, #splash h2 { font-family: var(--font-display); text-shadow: 2px 2px 4px var(--black); }
 #splash h1 { font-size: 2.8rem; color: var(--bright-gold); margin-bottom: 0.5rem; }
 #splash h2 { font-size: 2rem; color: var(--white); margin-bottom: 2rem; }
@@ -294,7 +334,8 @@ footer {
   max-width: 800px; margin: 2rem auto 0; padding: 2rem; background-color: rgba(0, 0, 0, 0.7);
   border: 2px solid var(--border-purple); border-radius: 8px; text-align: center;
 }
-.mission-box h3 {
+.mission-box p {
+  font-weight: bold;
   font-size: 1.2rem; color: var(--accent-purple); line-height: 1.6;
   text-shadow: -1px -1px 0 var(--white), 1px -1px 0 var(--white), -1px 1px 0 var(--white), 1px 1px 0 var(--white), 0px 4px 8px rgba(0,0,0,0.8);
 }
@@ -457,36 +498,6 @@ footer {
   .schedule-banner h2 { font-size: 1.2rem; }
   .schedule-table th, .schedule-table td { padding: 0.75rem 0.5rem; font-size: 0.95rem; }
 
-  .menu-toggle {
-    display: block; /* Show the menu toggle button */
-  }
-
-  .nav-menu {
-    display: none; /* Collapsed by default */
-    flex-direction: column;
-    width: 100%;
-    gap: 0.5rem;
-    padding-top: 1rem;
-    margin-top: 0.8rem;
-    border-top: 1px solid var(--border-purple);
-  }
-
-  /* When JS toggles the active class, show the links */
-  .nav-menu.active {
-    display: flex;
-  }
-
-  .dropdown {
-    width: 100%;
-    text-align: center;
-  }
-
-  .dropdown-content {
-    position: static;
-    width: 100%;
-    background-color: var(--dark-purple);
-  }
-
   .shop-banner h1, .team-banner h1 {
     font-size: 1.8rem;
   }
@@ -504,4 +515,42 @@ footer {
   body {
     background-size: cover;
   }
+}
+
+/* Collapse the navigation before the desktop links crowd the logo. */
+@media (max-width: 960px) {
+  header { padding: 0.75rem 1rem; }
+  .navbar { flex-wrap: wrap; }
+  .logo { flex: 1; font-size: clamp(1rem, 4vw, 1.4rem); }
+  .menu-toggle { display: block; min-height: 44px; }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--border-purple);
+    text-align: center;
+  }
+
+  .menu-toggle[aria-expanded="true"] + .nav-menu { display: block; }
+  .nav-menu a, .dropdown-toggle {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    min-height: 46px;
+    scroll-margin: 0;
+  }
+
+  .nav-menu :focus-visible { outline-offset: -4px; }
+  .dropdown-content { position: static; background: var(--dark-purple); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .shop-btn:hover { transform: none; }
+  body { background-attachment: scroll; }
 }

@@ -1,24 +1,25 @@
 document.addEventListener("DOMContentLoaded", function () {
   // 1. Header HTML Structure
   const headerHTML = `
-    <nav class="navbar">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <nav class="navbar" aria-label="Main">
       <a href="index.html" class="logo">Alaska Rage Cheer</a>
-      <button class="menu-toggle" aria-label="Toggle Navigation" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
+      <button class="menu-toggle" aria-controls="navigation" aria-expanded="false">
         &#9776; MENU
       </button>
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="navigation">
         <li><a href="index.html">Home</a></li>
         <li class="dropdown">
-          <a href="#">Teams &#9662;</a>
-          <div class="dropdown-content">
+          <button class="dropdown-toggle" aria-controls="teams-links" aria-expanded="false">Teams <span aria-hidden="true">&#9662;</span></button>
+          <div class="dropdown-content" id="teams-links">
             <a href="AKTiny.html">Tiny (Ages 4-6)</a>
             <a href="AKMini.html">Mini (Ages 7-8)</a>
             <a href="AKYouth.html">Junior (Ages 9-16)</a>            
           </div>
         </li>
         <li class="dropdown">
-          <a href="#">More &#9662;</a>
-          <div class="dropdown-content">
+          <button class="dropdown-toggle" aria-controls="more-links" aria-expanded="false">More <span aria-hidden="true">&#9662;</span></button>
+          <div class="dropdown-content" id="more-links">
             <a href="AKTumble.html">Tumbling</a>
             <a href="AKPL.html">Private Lessons</a>
             <a href="shop.html">Fundraiser</a>
@@ -60,4 +61,83 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (headerElem) headerElem.innerHTML = headerHTML;
   if (footerElem) footerElem.innerHTML = footerHTML;
+
+  if (!headerElem) return;
+  const nav = headerElem.querySelector(".navbar");
+  const menu = nav.querySelector(".menu-toggle");
+  const buttons = [...nav.querySelectorAll(".dropdown-toggle")];
+  const mobile = window.matchMedia("(max-width: 960px)");
+  const current = location.pathname.split("/").pop() || "index.html";
+
+  for (const link of nav.querySelectorAll(".nav-menu a")) {
+    if (link.getAttribute("href") === current) {
+      link.setAttribute("aria-current", "page");
+      link.closest(".dropdown")?.classList.add("current-group");
+    }
+  }
+
+  const expanded = button => button.getAttribute("aria-expanded") === "true";
+  function showDropdown(selected) {
+    for (const button of buttons) {
+      button.setAttribute("aria-expanded", String(button === selected));
+    }
+  }
+
+  function closeMenu() {
+    showDropdown(null);
+    menu.setAttribute("aria-expanded", "false");
+  }
+
+  menu.addEventListener("click", () => {
+    if (expanded(menu)) closeMenu();
+    else menu.setAttribute("aria-expanded", "true");
+  });
+
+  for (const button of buttons) {
+    const group = button.parentElement;
+    let hoverOnly = false;
+    button.addEventListener("click", event => {
+      const pin = hoverOnly && event.detail > 0;
+      hoverOnly = false;
+      showDropdown(pin || !expanded(button) ? button : null);
+    });
+    group.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse" && !mobile.matches &&
+          !nav.querySelector(".dropdown-content a:focus") && !expanded(button)) {
+        hoverOnly = true;
+        showDropdown(button);
+      }
+    });
+    group.addEventListener("pointerleave", () => {
+      hoverOnly = false;
+      if (!mobile.matches && expanded(button) && !group.contains(document.activeElement)) {
+        showDropdown(null);
+      }
+    });
+  }
+
+  nav.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const open = buttons.find(expanded);
+    if (open) {
+      showDropdown(null);
+      open.focus();
+    } else if (expanded(menu)) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
+  document.addEventListener("click", event => {
+    if (!nav.contains(event.target) || event.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("focusin", event => {
+    if (!nav.contains(event.target)) closeMenu();
+    // Let taps finish before collapsing a group that would move the target.
+    else if (event.target.matches(":focus-visible")) {
+      const open = buttons.find(expanded);
+      if (open && !open.parentElement.contains(event.target)) showDropdown(null);
+    }
+  });
+  mobile.addEventListener("change", closeMenu);
 });

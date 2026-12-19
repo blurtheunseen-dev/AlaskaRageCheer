@@ -15,7 +15,7 @@
     <h2>TUITION & PRACTICE TIMES</h2>
   </div>
 
-  <main class="schedule-container">
+  <main id="main" tabindex="-1" class="schedule-container">
 
     <div class="info-card">
       <p class="schedule-intro">
@@ -26,14 +26,14 @@
       <p><strong>Socials:</strong> Facebook & Instagram: @AlaskaRageCheer</p>
     </div>
 
-    <div class="table-wrapper">
-      <table class="schedule-table">
+    <div class="table-wrapper" role="region" aria-label="Scrollable practice schedule" tabindex="0">
+      <table class="schedule-table" aria-label="Practice times and monthly tuition">
         <thead>
           <tr>
-            <th>Day</th>
-            <th>Program</th>
-            <th>Practice Time</th>
-            <th>Monthly Tuition</th>
+            <th scope="col">Day</th>
+            <th scope="col">Program</th>
+            <th scope="col">Practice Time</th>
+            <th scope="col">Monthly Tuition</th>
           </tr>
         </thead>
         <tbody>
