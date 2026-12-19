@@ -72,6 +72,18 @@
       "location": "3051 N Greentree St #103, Wasilla, AK 99654",
       "description": "Our Next Season Tryouts! Hope to see you there!!",
       "visible": true
+    },
+    {
+      "id": "b64e419ab89d42b28aad01d253fbd739",
+      "title": "Competition",
+      "start_date": "2027-05-08",
+      "end_date": "2027-05-09",
+      "time_type": "tbd",
+      "start_time": null,
+      "end_time": null,
+      "location": "Las Vegas",
+      "description": "Our vegas Competition for Travel Team.",
+      "visible": true
     }
   ]
 }
