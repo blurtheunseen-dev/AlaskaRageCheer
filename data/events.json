@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "photoshoot-2026-11-05",
+      "title": "Team Photoshoot Day",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "time_type": "tbd",
+      "start_time": null,
+      "end_time": null,
+      "location": "",
+      "description": "Individual and team media day. Uniform guidelines and schedule slots will be handed out during weekly practices.",
+      "visible": false
+    },
+    {
+      "id": "winter-break-2026",
+      "title": "Closed for winter break",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-31",
+      "time_type": "closed",
+      "start_time": null,
+      "end_time": null,
+      "location": "",
+      "description": "Happy Holidays! See you next year!",
+      "visible": true
+    },
+    {
+      "id": "competition-2027-01-17",
+      "title": "Competition",
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-17",
+      "time_type": "tbd",
+      "start_time": null,
+      "end_time": null,
+      "location": "",
+      "description": "Competition Day",
+      "visible": true
+    },
+    {
+      "id": "prep-2027-02-05",
+      "title": "Competition Prep/Hair Day",
+      "start_date": "2027-02-05",
+      "end_date": "2027-02-05",
+      "time_type": "tbd",
+      "start_time": null,
+      "end_time": null,
+      "location": "",
+      "description": "Competition Prep/Hair Day",
+      "visible": true
+    },
+    {
+      "id": "competition-2027-02-06",
+      "title": "Competition",
+      "start_date": "2027-02-06",
+      "end_date": "2027-02-07",
+      "time_type": "tbd",
+      "start_time": null,
+      "end_time": null,
+      "location": "",
+      "description": "Competition Day",
+      "visible": true
+    }
+  ]
+}
