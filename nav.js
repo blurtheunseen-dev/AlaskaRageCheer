@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 2. Footer HTML Structure with Social Icons & @tag
   const footerHTML = `
-    <p><strong>Call / Text:</strong> 907-982-6362 | <strong>Email:</strong> akragecheer@gmail.com</p>
+    <p><strong>Call / Text:</strong> <a class="contact-link" href="tel:+19079826362">907-982-6362</a> | <strong>Email:</strong> <a class="contact-link" href="mailto:akragecheer@gmail.com">akragecheer@gmail.com</a></p>
     <div style="margin: 0.8rem 0; display: flex; justify-content: center; align-items: center; gap: 0.8rem;">
       <!-- Facebook Link & Icon -->
       <a href="https://www.facebook.com/alaskaragecheer" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="color: #f1c40f; text-decoration: none; transition: opacity 0.2s;">

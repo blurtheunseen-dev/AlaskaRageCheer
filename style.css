@@ -179,6 +179,11 @@ header {
   color: #0b0512; 
 }
 
+.contact-link {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
 /* Shared Footer */
 footer { 
   background-color: rgba(23, 9, 38, 0.9); 
@@ -224,7 +229,7 @@ footer {
     background-color: #170926;
   }
 
-  .hero h1, .shop-banner h1, .team-banner h1 {
+  body .hero h1, body .shop-banner h1, body .team-banner h1 {
     font-size: 1.8rem;
   }
 
