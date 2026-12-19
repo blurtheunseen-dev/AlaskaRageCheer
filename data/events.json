@@ -60,6 +60,18 @@
       "location": "",
       "description": "Competition Day",
       "visible": true
+    },
+    {
+      "id": "89abe6fe8d894213bffceeb5772463d3",
+      "title": "Next Season Tryouts",
+      "start_date": "2027-05-22",
+      "end_date": "2027-05-22",
+      "time_type": "tbd",
+      "start_time": null,
+      "end_time": null,
+      "location": "3051 N Greentree St #103, Wasilla, AK 99654",
+      "description": "Our Next Season Tryouts! Hope to see you there!!",
+      "visible": true
     }
   ]
 }

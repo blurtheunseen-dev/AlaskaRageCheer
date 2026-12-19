@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "season": {
+    "name": "2026/2027",
+    "term": "Winter",
+    "start": null,
+    "end": null,
+    "subheading": "TUITION & PRACTICE TIMES"
+  },
+  "email": "akragecheer@gmail.com",
+  "location": "3051 North Greentree Street Unit 103 Wasilla, Alaska 99654",
+  "programs": [
+    {
+      "id": "tiny",
+      "filename": "AKTiny.html",
+      "type": "Competition",
+      "name": "Tiny",
+      "description": "Our Tiny Cheer team introduces young athletes to foundational cheer skills, coordination, and team building in an encouraging environment.",
+      "heading": "Schedule & Practice Details",
+      "visible": true,
+      "availability": "No badge",
+      "action": "Register",
+      "email": "",
+      "button": "",
+      "subject": "",
+      "minimum": 4,
+      "maximum": 6,
+      "monthly_cents": 5000,
+      "schedule_order": 3,
+      "level": "1",
+      "nickname": "Fireflies",
+      "practices": [
+        {
+          "days": [
+            "Wednesday"
+          ],
+          "start": "17:15",
+          "end": "18:15"
+        }
+      ]
+    },
+    {
+      "id": "mini",
+      "filename": "AKMini.html",
+      "type": "Competition",
+      "name": "Mini",
+      "description": "Our Mini Cheer team focuses on developing core cheer skills, jumps, beginner stunt progressions, and dynamic choreography tailored for growing athletes.",
+      "heading": "Schedule & Practice Details",
+      "visible": true,
+      "availability": "No badge",
+      "action": "Register",
+      "email": "",
+      "button": "",
+      "subject": "",
+      "minimum": 7,
+      "maximum": 8,
+      "monthly_cents": 7000,
+      "schedule_order": 1,
+      "level": "1",
+      "nickname": "Blaze",
+      "practices": [
+        {
+          "days": [
+            "Tuesday",
+            "Thursday"
+          ],
+          "start": "17:15",
+          "end": "18:15"
+        }
+      ]
+    },
+    {
+      "id": "junior",
+      "filename": "AKYouth.html",
+      "type": "Competition",
+      "name": "Junior",
+      "description": "Designed for competitive spirit and skill progression, our Junior Team challenges athletes through advanced stunting techniques, tumbling execution, and high-energy routine execution.",
+      "heading": "Schedule & Practice Details",
+      "visible": true,
+      "availability": "No badge",
+      "action": "Register",
+      "email": "",
+      "button": "",
+      "subject": "",
+      "minimum": 9,
+      "maximum": 16,
+      "monthly_cents": 7500,
+      "schedule_order": 2,
+      "level": "1",
+      "nickname": "Wildfire",
+      "practices": [
+        {
+          "days": [
+            "Tuesday",
+            "Thursday"
+          ],
+          "start": "18:15",
+          "end": "20:00"
+        }
+      ]
+    },
+    {
+      "id": "tumbling",
+      "filename": "AKTumble.html",
+      "type": "Tumbling",
+      "name": "Tumbling",
+      "description": "Our specialized tumbling sessions focus on building safe technique, body control, power, and confidence—from basic rolls and cartwheels to back handsprings and elite passes.",
+      "heading": "Tumbling Fundamentals & Skill Progression\nBeginner & Intermediate",
+      "visible": true,
+      "availability": "No badge",
+      "action": "Inquire",
+      "email": "",
+      "button": "",
+      "subject": "",
+      "minimum": null,
+      "maximum": null,
+      "monthly_cents": 4000,
+      "schedule_order": 4,
+      "subtitle": "All Skill Levels",
+      "practices": [
+        {
+          "days": [
+            "Wednesday"
+          ],
+          "start": "18:30",
+          "end": "19:30"
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "filename": "AKPL.html",
+      "type": "Private",
+      "name": "Private Lessons",
+      "description": "Get tailored 1-on-1 coaching with our staff to master specific tumbling skills, perfect stunting technique, or build tryout preparation routines.",
+      "heading": "Targeted Individual Training",
+      "visible": true,
+      "availability": "No badge",
+      "action": "Book",
+      "email": "",
+      "button": "",
+      "subject": "",
+      "minimum": null,
+      "maximum": null,
+      "monthly_cents": 4000,
+      "schedule_order": 5,
+      "subtitle": "One-on-One Instruction",
+      "sessions": 4,
+      "minutes": 45,
+      "note": "Pricing may vary by coach."
+    }
+  ],
+  "retired": {}
+}

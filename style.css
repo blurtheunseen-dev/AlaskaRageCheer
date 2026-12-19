@@ -291,6 +291,20 @@ footer {
 .footer-motto { color: var(--gold); margin-top: 0.5rem; }
 
 /* Programs */
+.team-banner, .schedule-banner, .single-content, .hero-home + main,
+#welcome, .dropdown-content a, .schedule-container .info-card {
+  overflow-wrap: anywhere;
+}
+
+.dropdown-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 960px) {
+  .dropdown-content { max-height: none; }
+}
+
 .single-content {
   max-width: 800px;
   margin: 0 auto;

@@ -11,18 +11,18 @@ document.addEventListener("DOMContentLoaded", function () {
         <li><a href="index.html">Home</a></li>
         <li class="dropdown">
           <button class="dropdown-toggle" aria-controls="teams-links" aria-expanded="false">Teams <span aria-hidden="true">&#9662;</span></button>
-          <div class="dropdown-content" id="teams-links">
+          <div class="dropdown-content" id="teams-links"><!-- begin programs teams -->
             <a href="AKTiny.html">Tiny (Ages 4-6)</a>
             <a href="AKMini.html">Mini (Ages 7-8)</a>
-            <a href="AKYouth.html">Junior (Ages 9-16)</a>            
-          </div>
+            <a href="AKYouth.html">Junior (Ages 9-16)</a>
+            <!-- end programs teams --></div>
         </li>
         <li class="dropdown">
           <button class="dropdown-toggle" aria-controls="more-links" aria-expanded="false">More <span aria-hidden="true">&#9662;</span></button>
-          <div class="dropdown-content" id="more-links">
+          <div class="dropdown-content" id="more-links"><!-- begin programs more -->
             <a href="AKTumble.html">Tumbling</a>
             <a href="AKPL.html">Private Lessons</a>
-            <a href="shop.html">Fundraiser</a>
+            <!-- end programs more --><a href="shop.html">Fundraiser</a>
             <a href="schedule.html">Schedule & Tuition</a>
           </div>
         </li>
@@ -64,6 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!headerElem) return;
   const nav = headerElem.querySelector(".navbar");
+  const teams = nav.querySelector("#teams-links");
+  if (!teams.querySelector("a")) teams.closest(".dropdown").remove();
   const menu = nav.querySelector(".menu-toggle");
   const buttons = [...nav.querySelectorAll(".dropdown-toggle")];
   const mobile = window.matchMedia("(max-width: 960px)");
